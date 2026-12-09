@@ -1,0 +1,8 @@
+{
+  "name": "SnapInventory | Python 3.12",
+  "image": "python:3.12.12-bookworm",
+  "postCreateCommand": "python -m pip install --disable-pip-version-check -r requirements-dev.txt",
+  "forwardPorts": [8501],
+  "portsAttributes": {"8501": {"label": "SnapInventory", "onAutoForward": "notify"}},
+  "customizations": {"vscode": {"extensions": ["ms-python.python", "GitHub.copilot-chat"]}}
+}

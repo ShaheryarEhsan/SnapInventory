@@ -1,0 +1,16 @@
+[server]
+headless = true
+address = "0.0.0.0"
+port = 8501
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#096753"
+backgroundColor = "#fbfcfa"
+secondaryBackgroundColor = "#edf3ef"
+textColor = "#19352e"
+font = "sans serif"
