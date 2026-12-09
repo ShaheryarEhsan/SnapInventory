@@ -10,16 +10,9 @@ Start with the supplied coffee photo. Before running the model, write down what 
 
 ## Start here
 
-1. Create or sign in to your personal GitHub Free account. Open the class repository, choose **Fork → Create fork** and select your own account. Check that the repository name at the top begins with **your username**.
-2. In your fork, choose **Code → Codespaces → Create codespace on main**. Use a 2-core machine. Wait for the setup terminal to finish installing Python packages.
-3. Open **Terminal → New Terminal** in the browser editor and run:
-
-   ```bash
-   python -m streamlit run app.py
-   ```
-
-4. Choose **Open in Browser** on the port notification, or open **Ports → 8501 → globe icon**. You should see the coffee photo and a **Lab in progress** message naming TODO 1. Keep the preview private.
-5. Follow the [lab guide](LAB.md) from the beginning for your profile, issue, branch, five Python tasks and release. The first full test run should show exactly five failures, one per task.
+1. **Start the class.** Create your GitHub profile and read the three-hour schedule. [Lab guide](LAB.md)
+2. **Open your workspace.** Fork the starter, create a Codespace and launch the app. [Browser setup walkthrough](docs/CODESPACES.md)
+3. **Build and ship.** Create an issue and branch, complete five Python tasks, review your own pull request, deploy and submit the verified URL. [Exercises and release steps](LAB.md#build-the-inventory--50-minutes)
 
 You need a browser, internet access and a free personal GitHub account with available Codespaces quota. The photos, model and labels come with the fork. Inference runs on the cloud CPU. You can complete every task with the written hints if Copilot is unavailable.
 
@@ -54,6 +47,6 @@ The completed tasks passed all 20 tests in a fresh Python 3.12.12 environment on
 
 For model selection, both OpenCV Zoo FP32 models ran on each photo, with one warm-up and the median of five timed runs including input resizing, inference and postprocessing. OpenCV and OpenBLAS used one thread. NanoDet took 139 ms for the cat and 145 ms for the coffee (3,800,954 bytes). YOLOX took 512 ms and 560 ms respectively (35,858,002 bytes). These are measurements from one machine. Hosted performance varies.
 
-The class distribution is the five-task starter. Codespaces creation, hosted Actions and public Community Cloud deployment still require a run on the published fork.
+The hosted test workflow runs on Ubuntu 24.04 with the same pinned Python version. Each fork has its own Actions results. Check the Codespaces preview and Community Cloud deployment separately using the lab guide.
 
 </details>
