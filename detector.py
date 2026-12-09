@@ -1,4 +1,4 @@
-"""Tasks 1–2. Connect a photo to the supplied detector."""
+"""Student module (TODOs 1-2): initializes the pretrained object detector and runs it on a decoded photo."""
 from vision import load_model
 
 

@@ -1,4 +1,4 @@
-"""Tasks 3–5. Turn predictions into a list of counts you can download."""
+"""Student module (TODOs 3-5): filters raw detections by confidence, counts item categories, and exports an inventory CSV."""
 import csv
 import io
 

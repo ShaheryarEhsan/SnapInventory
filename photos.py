@@ -1,4 +1,4 @@
-"""Supplied photo handling. Coordinates refer to the decoded, oriented preview."""
+"""Supplied image utilities: validates and decodes uploaded photos and draws bounding boxes with labels onto the preview."""
 import io
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError

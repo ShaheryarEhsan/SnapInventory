@@ -1,3 +1,4 @@
+"""Streamlit web interface for SnapInventory: handles photo input, runs the detection and inventory pipeline, and renders results."""
 from pathlib import Path
 import hashlib
 

@@ -1,4 +1,4 @@
-"""Supplied adapter for the bundled OpenCV Zoo NanoDet model."""
+"""Supplied model adapter: loads the bundled NanoDet ONNX model and converts its raw outputs into labeled bounding boxes."""
 import hashlib
 from pathlib import Path
 from threading import Lock
