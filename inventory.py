@@ -1,21 +1,27 @@
-"""Your next three tasks turn a list of predictions into a useful inventory."""
+"""Tasks 3–5. Turn predictions into a list of counts you can download."""
 import csv
 import io
 
 
 def filter_predictions(predictions, threshold):
-    """Return a new list keeping scores at or above the threshold, in order."""
-    # TODO 3: Decide which predictions the volunteer should see.
+    # TODO 3: Build a new list. Keep each whole prediction whose
+    # confidence is at least threshold. Return the list in its original order.
     raise NotImplementedError("TODO 3 · Filter the predictions in inventory.py")
 
 
 def count_labels(predictions):
-    """Return one dictionary entry per label, with its number of detections."""
-    # TODO 4: Count the objects in the list you received.
+    # TODO 4: Count how often each prediction's "label" appears.
+    # Return a dictionary, for example {"cup": 2, "bottle": 1}.
     raise NotImplementedError("TODO 4 · Count each category in inventory.py")
 
 
 def inventory_csv(counts):
-    """Return CSV text with a category,count header, even for an empty inventory."""
-    # TODO 5: Use the csv module and an in-memory text stream.
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["category", "count"])
+
+    # TODO 5: Loop over the categories in counts. Use writer.writerow
+    # to write one row containing the category and its count.
     raise NotImplementedError("TODO 5 · Export the inventory in inventory.py")
+
+    return output.getvalue()

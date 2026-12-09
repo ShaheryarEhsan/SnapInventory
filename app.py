@@ -82,7 +82,7 @@ def main():
                                file_name="inventory.csv", mime="text/csv")
         except NotImplementedError as task:
             st.info(f"Lab in progress · {task}")
-            st.caption("Open LAB.md in your editor for hints and a focused test.")
+            st.caption("Open LAB.md and follow the matching numbered task.")
         except RuntimeError as error:
             st.error(str(error))
         except (cv2.error, OSError):
