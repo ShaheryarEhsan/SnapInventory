@@ -1,15 +1,9 @@
 # SnapInventory
 
-**Visual Inventory Listing with Pretrained Object Detection** — a three-hour introductory AI product engineering lab for first-semester BS Artificial Intelligence students at SEECS, NUST.
+Turn a photograph into a checked inventory list you can download. In this three-hour lab for BS Artificial Intelligence at SEECS, NUST, you will wire a pretrained object detector into a small Python web app, test your code, and publish it online.
 
-In retail, warehousing, and facility audits, teams increasingly use computer vision to draft inventory lists directly from photographs rather than counting every item manually. In this lab, you will inspect a modular Python web application, complete the five core pipeline functions connecting a pretrained object detector (`NanoDet`) to an inventory table and CSV exporter, verify your work with automated behavioural tests, and deploy the finished app to the cloud.
+**[Open the lab handout (`LAB.md`) →](LAB.md)**
 
-**[Open the Lab Handout (`LAB.md`) →](LAB.md)**
+Everything runs in your browser using GitHub Codespaces and deploys to Streamlit Community Cloud. You only need a free GitHub account—no local setup, webcam, API key, or paid plan is required. The model and sample photos are included.
 
-## What You Need
-
-- A modern web browser and a free [GitHub](https://github.com/) account.
-- Everything runs in **GitHub Codespaces** and deploys to **Streamlit Community Cloud** — no local installation, webcam, API key, or paid plan is required.
-- The pretrained CPU model (`model/nanodet.onnx`) and sample photographs (`samples/`) are bundled in this repository.
-
-![The completed SnapInventory app detecting a cup and dining table in a sample photo and displaying a downloadable inventory summary.](docs/completed-example.png)
+![The finished app marks a cup and a dining table in a photo and lists one of each in the inventory.](docs/completed-example.png)

@@ -1,353 +1,199 @@
-# SnapInventory Lab: Visual Inventory Listing from Photographs
+# SnapInventory Lab
 
-**Course:** BS Artificial Intelligence (First Semester) — SEECS, NUST  
-**Duration:** 3 Hours (180 Minutes)  
-**Environment:** GitHub, GitHub Codespaces, GitHub Copilot Free, Python 3.12, Streamlit Community Cloud
+**BS Artificial Intelligence (Semester 1) · SEECS, NUST · 3 hours**
 
----
+## 1. Overview and prerequisites
 
-## Overview
+Counting stock on a retail shelf, in a storeroom, or in a campus lab by hand is slow and easy to get wrong. Many real-world AI tools take a simpler approach: a pretrained vision model looks at a photograph and suggests what objects are there, while regular Python code filters out weak guesses, counts each item type, draws boxes for a person to check, and exports a CSV file.
 
-### Product Problem Statement
-Manual inventory counting in warehouses, retail stores, and university equipment labs is slow, repetitive, and prone to human error. Industry AI applications address this by pairing a **pretrained computer-vision model** with a **human-in-the-loop software product**: the model inspects a photograph and proposes detected objects with confidence scores, while application code filters unreliable guesses, aggregates category counts, renders visual verification boxes, and exports a structured CSV report.
+In this lab you will complete five Python functions inside **SnapInventory**, verify them with automated tests, push your work to GitHub, and deploy the finished web app.
 
-In this lab, you will work through the full product engineering lifecycle for **SnapInventory** — setting up a cloud development environment, exploring an existing codebase, implementing five Python functions, verifying behaviour with automated tests, pushing to GitHub, and deploying a live web application.
+**What you need:** a web browser, a free GitHub account, and basic Python (variables, lists, dictionaries, loops, and functions). Nothing needs to be installed on your computer, and no webcam, API key, or paid plan is required.
 
-### Prerequisites
-- A web browser and a free GitHub account.
-- Basic Python familiarity (variables, lists, dictionaries, `for` loops, `if` statements, and functions).
-- **No local installation, webcam, API key, or paid subscription is required.** The pretrained model and sample photos are bundled in the repository.
-
-### Learning Objectives
-By the end of this lab, you will be able to:
-1. Fork a repository, work in a cloud IDE (**GitHub Codespaces**), and save changes with Git (`commit` and `push`).
-2. Use **GitHub Copilot Free** in *Ask* mode to explore and understand an unfamiliar multi-file codebase.
-3. Integrate a pretrained object detector into a Python data pipeline (loading, inference, confidence filtering, aggregation, and CSV export).
-4. Validate software behaviour incrementally using **automated unit tests** independent of ML model outputs.
-5. Deploy a Python AI web application to **Streamlit Community Cloud** and evaluate why human review remains necessary.
-
-### Expected Deliverables
-1. Your **GitHub profile** and public fork (`<your-username>/SnapInventory`) with your completed code pushed to `main`.
-2. All **10 automated tests** passing (`python -m unittest discover -s tests -v`).
-3. A **live deployed application URL** on Streamlit Community Cloud (or an instructor-approved Codespaces fallback).
-4. A **1–2 sentence observation** explaining why a human operator should still review automated inventory counts.
-
-### Estimated Schedule (180 Minutes)
-
-| Phase | Activity | Est. Time | Required? |
-| --- | --- | --- | --- |
-| **Part 1** | GitHub, Codespaces, Copilot Free setup & first run | 25 min | Compulsory |
-| **Part 2** | Repository architecture & guided codebase exploration | 20 min | Compulsory |
-| **Part 3** | Implementing & testing the five TODOs | 65 min | Compulsory |
-| **Part 4** | Human-in-the-loop review & pushing to GitHub | 15 min | Compulsory |
-| **Part 5** | Deploying to Streamlit Community Cloud | 30 min | Compulsory |
-| **Wrap-up** | Submission checklist verification & buffer | 15 min | Compulsory |
-| **Extension** | Personalization & post-deployment update | 15 min | Optional |
-
-*Total compulsory time: ~170 minutes (fits within the 180-minute lab).*
+**Suggested pacing (180 minutes total):**
+Setup and exploration (40 min) · Five TODOs (65 min) · Testing, model check and GitHub push (20 min) · Deployment (30 min) · Submission check and buffer (25 min).
 
 ---
 
-## Part 1: Workspace, Codespaces & Copilot Free Setup (25 min)
+## 2. Getting started
 
-Complete every step in this section **before** editing any code. You will do all editing, testing, previewing, and Git operations inside **GitHub Codespaces**.
+Do everything in this lab inside **GitHub Codespaces**—your code editor, terminal, preview, and Git tools all live in the browser.
 
-### 1.1 Create or Sign In to GitHub
-1. Open [github.com](https://github.com/) and sign in. If you are new to GitHub, click **Sign up**, register with your email, pick a professional username, and verify your email.
-2. Add your full name to your GitHub profile (**Profile icon → Settings → Public profile**) so your instructor can identify your submission.
-
-### 1.2 Fork the Repository
-1. Open the SnapInventory repository link provided by your instructor.
-2. Click **Fork** (top right) → **Create fork**, keeping your username as the owner.
-3. Confirm the page header shows **`<your-username> / SnapInventory`** and that the repository is **Public** (required for free Streamlit deployment later).
-
-### 1.3 Open GitHub Codespaces
-1. On your forked repository page, click the green **Code** button → **Codespaces** tab → **Create codespace on main**.
-2. A Codespace is a cloud-hosted VS Code editor and Linux terminal running inside your browser tab. Wait 1–2 minutes while it automatically installs the Python packages listed in `requirements.txt`.
-
-### 1.4 Enable GitHub Copilot Free
-The Codespace pre-installs the **GitHub Copilot Chat** extension.
-1. Click the **Copilot Chat** icon in the left or top-right bar (or press `Ctrl+Alt+I`).
-2. If prompted, sign in with your GitHub account and activate **GitHub Copilot Free** (no credit card required).
-3. In the chat box mode selector at the bottom, choose **Ask**. Use Copilot to explain code and concepts—do not ask it to write complete TODO solutions for you. *(If Copilot is unavailable, you can still complete the entire lab using the hints below.)*
-
-### 1.5 First Minimal Task: Run Starter Tests & Launch the App
-1. Open a terminal via **☰ → Terminal → New Terminal** (or click inside the **Terminal** tab at the bottom once package installation finishes).
-2. Run the automated test suite to verify your baseline environment:
+1. **Sign in to GitHub.** Go to [github.com](https://github.com/) and sign in or create a free account. Open your profile settings (**Profile icon → Settings → Public profile**) and add your real name so your instructor can identify your work.
+2. **Fork the repository.** Open the class SnapInventory link, click **Fork → Create fork** under your username, and confirm the page shows `<your-username>/SnapInventory` as a **Public** repository.
+3. **Enable GitHub Actions on your fork.** Click the **Actions** tab on your forked repository. If GitHub shows a green button saying **I understand my workflows, go ahead and enable them**, click it. This lets GitHub run the automated tests whenever you push.
+4. **Open a Codespace.** Go back to the **Code** tab, click the green **Code** button → **Codespaces** → **Create codespace on main** (default 2-core machine). Wait 1–2 minutes for Python packages to install.
+5. **Set up GitHub Copilot Free.** Click the Copilot Chat icon in the sidebar (or press `Ctrl+Alt+I`), sign in with GitHub if prompted, and activate **GitHub Copilot Free**. Switch the chat mode to **Ask**. Use Copilot to understand code, trace examples, or debug errors on one task at a time—not to write whole solutions for you.
+6. **Run the starter tests and launch the app.** Open the terminal (**☰ → Terminal → New Terminal**, or click the **Terminal** tab at the bottom) and run:
    ```bash
    python -m unittest discover -s tests -v
    ```
-   **Expected result:** You should see **10 failures/errors** (`NotImplementedError`). This is **normal and expected** on the starter code—each test will turn green (`ok`) as you complete its matching TODO.
-3. Now start the SnapInventory web app in the same terminal:
+   All 10 tests will fail with `NotImplementedError`. That is expected on the starter code—each pair of tests will pass once you finish its TODO.
+
+   Next, start the web app in the same terminal:
    ```bash
    python -m streamlit run app.py
    ```
-4. When a notification pops up for port **8501**, click **Open in Browser**. (If you miss it, click the **Ports** tab beside **Terminal** and click the globe icon next to port `8501`.)
-5. You should see two browser tabs: your **Codespace editor** and the **SnapInventory preview** showing the sample coffee photo and **`Lab in progress · TODO 1`**.
-6. Leave Streamlit running in that terminal. Click the **`+`** icon in the terminal panel to open a **second terminal**—use this second terminal for running tests and Git commands during the lab.
+   Click **Open in Browser** when the port `8501` notice appears (or open the **Ports** tab beside **Terminal** and click the globe icon next to `8501`). You should see the sample coffee photo and `Lab in progress · TODO 1`.
+
+   Leave Streamlit running there, and click **`+`** in the terminal panel to open a second terminal for running tests and Git commands.
 
 ---
 
-## Part 2: Architecture & Guided Codebase Exploration (20 min)
+## 3. Explore the project
 
-Before writing code, understand how SnapInventory is organized. Each Python file begins with a short description at line 1 explaining its role.
+Each Python file begins with a one-line comment explaining what it does. You will only edit `detector.py` and `inventory.py`.
 
-### Repository Structure
+| File or folder | What it does |
+| --- | --- |
+| `app.py` | Streamlit web page: sidebar controls, model caching, layout, and CSV download. |
+| `photos.py` | Decodes uploaded JPG/PNG images and draws bounding boxes on the preview. |
+| `detector.py` | **You edit this (TODOs 1–2):** loads the detector and runs it on a photo. |
+| `vision.py` | Loads the bundled `NanoDet` ONNX model and formats its raw detections. |
+| `inventory.py` | **You edit this (TODOs 3–5):** filters detections, counts categories, and builds the CSV. |
+| `tests/test_lab.py` | Automated tests for all five TODOs using fixed sample data. |
+| `model/` and `samples/` | Bundled CPU model weights, 80 object labels, and two sample photos. |
 
-| File / Folder | Role in the Application | Edit? |
-| --- | --- | --- |
-| `app.py` | Streamlit web UI: sidebar controls, caching, layout, and CSV download button. | Optional only |
-| `photos.py` | Validates/decodes JPG/PNG photos and draws bounding boxes on the preview. | No |
-| `detector.py` | **TODOs 1–2:** Initializes the pretrained detector and runs inference on a photo. | **Yes** |
-| `vision.py` | Adapter that loads the bundled ONNX model (`model/nanodet.onnx`) and formats predictions. | No |
-| `inventory.py` | **TODOs 3–5:** Filters detections by confidence, counts categories, and exports CSV text. | **Yes** |
-| `tests/test_lab.py` | Automated behavioural tests for TODOs 1–5 (uses synthetic inputs, not live ML output). | No |
-| `model/` & `samples/` | Bundled `NanoDet` CPU model weights, 80 COCO class labels, and 2 sample photos. | No |
-| `requirements.txt` & `.streamlit/config.toml` | Pinned Python dependencies and Streamlit server/theme settings for cloud deployment. | No |
+Data moves through the app in one chain:
+`app.py` → `photos.decode_photo` → `detector` (`vision.py`) → `inventory.filter_predictions` → `photos.draw_predictions` & `inventory.count_labels` → `inventory.inventory_csv`.
 
-### Application Pipeline
-When a user selects or uploads a photo, data flows through the modules in this order:
+**Quick check before coding:**
+- Open `app.py`, `detector.py`, and `inventory.py` and read their top-of-file descriptions.
+- Ask Copilot Chat (in *Ask* mode): *"How does a photo move from `app.py` through `detector.py` and `inventory.py` to the CSV download?"* and *"Why does `shared_detector()` in `app.py` use `@st.cache_resource`?"*
+- Look at the **Coffee break** photo in your preview tab and note two items you expect the detector to find.
 
-```text
-Photo (samples/ or Upload)
-  └─▶ photos.decode_photo()          [app.py -> photos.py]
-        └─▶ detector.initialize_detector() & detect_objects()   [TODO 1 & 2 -> vision.py]
-              └─▶ inventory.filter_predictions()                [TODO 3]
-                    ├─▶ photos.draw_predictions()               [annotated image]
-                    └─▶ inventory.count_labels()                [TODO 4]
-                          └─▶ inventory.inventory_csv()         [TODO 5 -> download]
+---
+
+## 4. Complete the five TODOs
+
+For each task: edit the named file, replace `raise NotImplementedError(...)` with your code, press `Ctrl+S` to save, run that task's test in your second terminal, and check the preview tab (click **Rerun** if asked).
+
+The tests use fixed sample inputs rather than live model output so they check your Python logic reliably. If you get stuck on a bug, ask Copilot to help trace your function on a small example.
+
+### TODO 1 · Load the detector (`detector.py`)
+
+The app caches one detector so the model is not reloaded for every photo. Complete `initialize_detector()` by calling `load_model()` with no arguments and returning the detector it gives you.
+
+- **Test:** `python -m unittest tests.test_lab.TestTodo1 -v`
+- **Preview:** advances to `Lab in progress · TODO 2`.
+
+<details>
+<summary>Optional hint</summary>
+Check what is already imported on line 2 of `detector.py`. This function only needs a single `return` line.
+</details>
+
+### TODO 2 · Run detection on a photo (`detector.py`)
+
+Once the detector is loaded, the app passes it a decoded photo to get raw predictions. Complete `detect_objects(model, photo)` by calling the detector's `predict` method with `photo` and returning its list of predictions.
+
+Each item in that list looks like:
+```python
+{"label": "cup", "confidence": 0.82, "box": [4, 6, 40, 50]}
 ```
 
-### Guided Exploration Activity
-1. Open `app.py`, `detector.py`, and `inventory.py` in the editor and read the one-line description at the top of each file.
-2. In **Copilot Chat (Ask mode)**, ask these two questions and read the responses:
-   - *"Trace how a photo moves from `app.py` through `detector.py` and `inventory.py` to the CSV download button."*
-   - *"Why does `app.py` put `@st.cache_resource` above `shared_detector()`?"*
-3. Look at the **Coffee break** photo in your preview tab. Before coding, note two items you can see by eye that an automated inventory tool should detect.
-
----
-
-## Part 3: Complete & Verify the Five TODOs (65 min)
-
-You will edit **`detector.py`** (TODOs 1–2) and **`inventory.py`** (TODOs 3–5).
-
-**Workflow for every TODO:**
-1. Open the file named in the task and locate the `# TODO` comment.
-2. Replace the `raise NotImplementedError(...)` line with your Python implementation. Keep the function name, parameters, and indentation unchanged.
-3. Press **`Ctrl+S`** to save.
-4. Run that TODO's automated test in your **second terminal** to verify your logic.
-5. Switch to the **SnapInventory preview** tab (click **Rerun** if prompted) to see the live product update.
-
-> **Why automated tests?** ML models can produce slightly different confidence scores across images, so `tests/test_lab.py` tests your functions with fixed synthetic inputs and stub detectors. This guarantees your Python logic is genuinely correct.
-
----
-
-### TODO 1 · Initialize the Object Detector (`detector.py`)
-
-- **Purpose:** Load the bundled pretrained `NanoDet` model once so the web app can cache and reuse it across photos.
-- **Task Specification:** In `detector.py`, complete `initialize_detector()`. Call the already-imported function `load_model()` with no arguments and return the detector object it gives back.
-- **Expected Behaviour:** Calling `initialize_detector()` invokes `load_model()` once and returns a `PhotoDetector` object with a `.predict(photo)` method.
-- **Verification:**
-  1. Terminal:
-     ```bash
-     python -m unittest tests.test_lab.TestTodo1 -v
-     ```
-     Both tests in `TestTodo1` should report `ok`.
-  2. Preview: The app advances from **TODO 1** to **`Lab in progress · TODO 2`**.
+- **Test:** `python -m unittest tests.test_lab.TestTodo2 -v`
+- **Preview:** advances to `Lab in progress · TODO 3`.
 
 <details>
-<summary>Optional Hint</summary>
+<summary>Optional hint</summary>
+Call a method on an object using a dot: `object.method(argument)`.
+</details>
 
-`load_model` is already imported at the top of `detector.py`. You only need a single `return` statement that calls `load_model()`.
+### TODO 3 · Filter predictions by confidence (`inventory.py`)
 
+Object detectors return weak guesses alongside strong ones, so the sidebar slider lets users set a minimum confidence. Complete `filter_predictions(predictions, threshold)` to return a new list containing only the predictions whose `"confidence"` is greater than or equal to `threshold`, keeping their original order and without modifying `predictions`.
+
+**Example:** confidences `0.80, 0.49, 0.50` with `threshold = 0.50` keep the first and third predictions. If none qualify, return `[]`.
+
+- **Test:** `python -m unittest tests.test_lab.TestTodo3 -v`
+- **Preview:** boxes appear on **Coffee break** at `0.35`, disappear at `1.00`, and the message advances to `TODO 4`. Set the slider back to `0.35`.
+
+<details>
+<summary>Optional hint</summary>
+Create an empty list, loop through `predictions`, check the `"confidence"` key of each dictionary, and append matching dictionaries to your new list.
+</details>
+
+### TODO 4 · Count each category (`inventory.py`)
+
+To turn individual bounding boxes into an inventory table, the app needs a count for each object label. Complete `count_labels(predictions)` to return a dictionary mapping each `"label"` to how many times it appears.
+
+**Example:** labels `cup, bottle, cup` give `{"cup": 2, "bottle": 1}`. An empty list gives `{}`.
+
+- **Test:** `python -m unittest tests.test_lab.TestTodo4 -v`
+- **Preview:** switch to **Chelsea the cat** at `0.35`. The table should show `cat` with count `1`, and the message advances to `TODO 5`.
+
+<details>
+<summary>Optional hint</summary>
+Start with an empty dictionary. For each item's `"label"`, set its count to `1` the first time you see it, or add `1` if it is already in the dictionary.
+</details>
+
+### TODO 5 · Export the inventory CSV (`inventory.py`)
+
+To make the counts usable in spreadsheets, the app builds CSV text in memory. In `inventory_csv(counts)`, the header `category,count` and final `return` are already written. Replace `raise NotImplementedError(...)` with a loop over `counts` that writes one `[category, count]` row per entry using `writer.writerow`.
+
+**Example:** `{"cup": 2, "dining table": 1}` produces a header row followed by `cup,2` and `dining table,1`. An empty dictionary produces only `category,count`.
+
+- **Test:** `python -m unittest tests.test_lab.TestTodo5 -v`
+- **Preview:** on **Chelsea the cat** at `0.35`, click **Download inventory CSV** and check that the file contains `category,count` and `cat,1`.
+
+<details>
+<summary>Optional hint</summary>
+Iterate over key-value pairs in a dictionary using `.items()`, and pass a two-item list to `writer.writerow`.
 </details>
 
 ---
 
-### TODO 2 · Run Detection on a Photo (`detector.py`)
+## 5. Test and save your work
 
-- **Purpose:** Pass the decoded image into the loaded detector to obtain raw object predictions.
-- **Task Specification:** In `detector.py`, complete `detect_objects(model, photo)`. Call the `predict` method on `model`, passing `photo`, and return the list of predictions it returns.
-- **Expected Behaviour:** Given a detector `model` and a `photo`, `detect_objects` returns a list of dictionaries in this format (or `[]` if nothing is detected):
-  ```python
-  {"label": "cup", "confidence": 0.82, "box": [4, 6, 40, 50]}
-  ```
-- **Verification:**
-  1. Terminal:
-     ```bash
-     python -m unittest tests.test_lab.TestTodo2 -v
-     ```
-     Both tests in `TestTodo2` should report `ok`.
-  2. Preview: The app advances to **`Lab in progress · TODO 3`**.
-
-<details>
-<summary>Optional Hint</summary>
-
-A method is called on an object using a dot: `model.predict(photo)`. Return its result directly.
-
-</details>
+1. **Run the full test suite** in your second terminal and confirm it ends with `Ran 10 tests ... OK`:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
+2. **Check the model's limits.** Switch back to **Coffee break** and move the confidence slider from `0.20` to `1.00`. Notice what appears, disappears, or gets missed. Write 1–2 sentences explaining why a person should still review automated inventory counts. *(Optional: try **Upload** with a non-sensitive JPG or PNG under 5 MiB; uploads stay in memory.)*
+3. **Commit and push to GitHub.** Open **Source Control** in the Codespaces left sidebar, click **`+`** beside `detector.py` and `inventory.py`, write a short commit message (for example, `Complete SnapInventory TODOs`), click **Commit**, then click **Sync Changes** (or **Push**).
+4. **Verify your test run on GitHub.** Open the **Actions** tab on your forked repository (`https://github.com/<your-username>/SnapInventory/actions`). Click the latest **Tests** run and confirm it shows a green checkmark. If it fails, open the **unittest** log or download the `test-results` artifact at the bottom of the run summary to see what failed. You can also re-run it manually with **Run workflow**. Copy the URL of your green workflow run for submission.
 
 ---
 
-### TODO 3 · Filter Predictions by Confidence (`inventory.py`)
+## 6. Deploy your application
 
-- **Purpose:** Raw object detectors emit many low-confidence guesses. Filtering keeps only predictions that meet the user's confidence slider threshold.
-- **Task Specification:** In `inventory.py`, complete `filter_predictions(predictions, threshold)`. Create a new empty list, loop through `predictions`, and append each prediction dictionary whose `"confidence"` value is **greater than or equal to (`>=`)** `threshold`. Return the new list in its original order without modifying the input list.
-- **Expected Behaviour:** With confidences `0.80, 0.49, 0.50` and `threshold = 0.50`, the first and third predictions are kept. If none qualify or the input is empty, return `[]`.
-- **Verification:**
-  1. Terminal:
-     ```bash
-     python -m unittest tests.test_lab.TestTodo3 -v
-     ```
-     Both tests in `TestTodo3` should report `ok`.
-  2. Preview: Bounding boxes appear on **Coffee break** at threshold `0.35`. Drag the slider to `1.00` and all boxes disappear; set it back to `0.35`. The app now shows **`Lab in progress · TODO 4`**.
+Deploying to **Streamlit Community Cloud** is a required step so anyone can open your app.
 
-<details>
-<summary>Optional Hint</summary>
+1. Confirm your fork `<your-username>/SnapInventory` is **Public** and has your pushed commit on `main`.
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and choose **Continue with GitHub**.
+3. Click **Create app → Deploy a public app from GitHub**.
+4. Select your fork, branch **`main`**, and main file **`app.py`**. Open **Advanced settings**, choose **Python 3.12**, and click **Deploy**.
+5. Wait 2–4 minutes for packages to install, then open your `*.streamlit.app` link in a **private/incognito** window and test both sample photos and CSV download.
 
-Access a prediction's score with `item["confidence"]`. Check `if item["confidence"] >= threshold:` and append the entire `item` dictionary to your new list.
+**If deployment is blocked by hosting or network issues:** keep `python -m streamlit run app.py` running in Codespaces, open the **Ports** tab, set port `8501` visibility to **Public** temporarily (or demo directly to your instructor/TA), and note the fallback in your submission.
 
-</details>
+**When you are completely done:** open [github.com/codespaces](https://github.com/codespaces), click **`...`** next to your Codespace, and choose **Stop codespace** so you do not use up your free monthly hours.
 
 ---
 
-### TODO 4 · Count Each Object Category (`inventory.py`)
+## 7. Submission
 
-- **Purpose:** Aggregate individual bounding-box detections into an inventory summary (quantity per item category).
-- **Task Specification:** In `inventory.py`, complete `count_labels(predictions)`. Build and return a dictionary mapping each prediction's `"label"` string to the number of times it appears in `predictions`.
-- **Expected Behaviour:** Predictions with labels `["cup", "bottle", "cup"]` return `{"cup": 2, "bottle": 1}`. An empty list `[]` returns `{}`.
-- **Verification:**
-  1. Terminal:
-     ```bash
-     python -m unittest tests.test_lab.TestTodo4 -v
-     ```
-     Both tests in `TestTodo4` should report `ok`.
-  2. Preview: Switch the sidebar photo to **Chelsea the cat** at `0.35`. The inventory table should list `cat` with count `1`, matching the single bounding box. The app now shows **`Lab in progress · TODO 5`**.
+Before submitting, check that you have all five items ready:
 
-<details>
-<summary>Optional Hint</summary>
-
-Start with `counts = {}`. Inside your loop, get `label = item["label"]`. If `label` is already in `counts`, add `1` to `counts[label]`; otherwise set `counts[label] = 1` (or use `counts[label] = counts.get(label, 0) + 1`).
-
-</details>
+- [ ] **GitHub profile:** your real name is set on your public GitHub profile.
+- [ ] **Repository link:** public fork `https://github.com/<your-username>/SnapInventory` with your commits on `main`.
+- [ ] **Automated tests:** link to a green **Tests** run in your fork's **Actions** tab (all 10 tests passing).
+- [ ] **Live app:** working `*.streamlit.app` URL verified in an incognito window (or approved Codespaces fallback).
+- [ ] **Observation:** 1–2 sentences on what the detector missed or got right and why human checking still matters.
 
 ---
 
-### TODO 5 · Export the Inventory as CSV (`inventory.py`)
+## 8. Optional extension
 
-- **Purpose:** Produce a standard CSV file so inventory counts can be imported into spreadsheets or enterprise stock systems.
-- **Task Specification:** In `inventory.py`, complete `inventory_csv(counts)`. The starter code already creates an in-memory buffer and writes the header row `["category", "count"]`. Replace the `raise NotImplementedError(...)` line with a loop over `counts` that calls `writer.writerow([category, count])` for each entry. Leave `return output.getvalue()` at the end.
-- **Expected Behaviour:** `{"cup": 2, "dining table": 1}` produces:
-  ```csv
-  category,count
-  cup,2
-  dining table,1
-  ```
-  An empty dictionary `{}` produces only the header row `category,count`.
-- **Verification:**
-  1. Terminal:
-     ```bash
-     python -m unittest tests.test_lab.TestTodo5 -v
-     ```
-     Both tests in `TestTodo5` should report `ok`.
-  2. Preview: On **Chelsea the cat** at `0.35`, click **Download inventory CSV** and open the downloaded file. It should contain `category,count` followed by `cat,1`.
+*Only if you finish early and your deployed app is already working.*
 
-<details>
-<summary>Optional Hint</summary>
-
-Loop through key-value pairs with `for category, count in counts.items():` and call `writer.writerow([category, count])` inside the loop.
-
-</details>
+Open `app.py` in Codespaces and personalize the app—for example, change `st.title("SnapInventory")` and the subtitle line to fit a specific inventory setting (such as a campus lab or bookstore) and add your name in a caption. Save, confirm `python -m unittest discover -s tests -v` still passes, and commit and push `app.py` to `main`. Within about a minute, both your GitHub Actions check and your live `*.streamlit.app` page will update automatically.
 
 ---
 
-### Run the Full Test Suite
-Before moving on, run all tests together in your second terminal:
-```bash
-python -m unittest discover -s tests -v
-```
-Confirm the summary ends with **`Ran 10 tests ... OK`**.
+## If you get stuck
 
----
-
-## Part 4: Human-in-the-Loop Evaluation & Saving to GitHub (15 min)
-
-### 4.1 Evaluate Model Reliability
-1. Switch back to **Coffee break** in the preview.
-2. Move the **Minimum confidence** slider from `0.20` up to `1.00`. Notice how lower thresholds catch more items (or add false positives) while higher thresholds miss real items.
-3. Write **1–2 sentences** (to submit with your lab) explaining what the model missed or mislabeled and why an industrial inventory pipeline still needs a human reviewer.
-4. *(Optional)* Try **Upload** with a non-sensitive JPG or PNG photo (under 5 MiB). Images are processed in memory and not saved to disk.
-
-### 4.2 Commit & Push Your Changes to GitHub
-Save your completed code from Codespaces to your GitHub fork:
-1. In the left sidebar, click **Source Control** (the branching-lines icon).
-2. Under **Changes**, click **`+`** next to `detector.py` and `inventory.py` to stage them.
-3. Enter a clear commit message (for example, `Complete SnapInventory detection and inventory TODOs`) and click **Commit**.
-4. Click **Sync Changes** (or **Push**) to upload your commit to GitHub.
-5. Open `https://github.com/<your-username>/SnapInventory` in a browser tab and refresh to confirm your updated files appear on `main`.
-
----
-
-## Part 5: Deploy to Streamlit Community Cloud — Compulsory Milestone (30 min)
-
-Shipping a working product to real users is a core part of AI engineering. In this compulsory milestone, you will deploy your public GitHub fork to **Streamlit Community Cloud** (free tier).
-
-### 5.1 Deploy Your Public Fork
-1. Verify that your GitHub repository `<your-username>/SnapInventory` is **Public** and contains your pushed commit on `main`.
-2. Open [share.streamlit.io](https://share.streamlit.io/) and click **Continue with GitHub** to sign in.
-3. Click **Create app** → **Deploy a public app from GitHub**.
-4. Fill in the deployment form:
-   - **Repository:** `<your-username>/SnapInventory`
-   - **Branch:** `main`
-   - **Main file path:** `app.py`
-   - Click **Advanced settings** and set **Python version** to **`3.12`**.
-5. Click **Deploy**. Wait 2–4 minutes while Streamlit installs `requirements.txt` and starts your app.
-
-### 5.2 Verify Your Live Application
-1. Once the app loads, copy your public `https://<your-app>.streamlit.app` URL.
-2. Open that URL in a **Private / Incognito** browser window (signed out) to confirm anyone can access it.
-3. Test **Coffee break**, **Chelsea the cat**, the confidence slider, and **Download inventory CSV**.
-
-### 5.3 Codespaces Fallback (Hosting or Network Failure Only)
-If Streamlit Community Cloud is unreachable due to campus network restrictions, account provisioning delays, or platform downtime:
-1. Keep `python -m streamlit run app.py` running in Codespaces.
-2. Open the **Ports** tab, right-click port `8501`, and set **Port Visibility → Public** temporarily for grading, or demonstrate your running preview directly to your instructor/TA.
-3. Note `"Used Codespaces fallback due to [reason]"` in your submission.
-
-### 5.4 Stop Your Codespace When Done
-After finishing the lab (and any optional extension below), open [github.com/codespaces](https://github.com/codespaces), click **`...`** beside your SnapInventory Codespace, and choose **Stop codespace** so you preserve your free monthly hours.
-
----
-
-## Optional Extension (If Time Permits): Personalization & Live Update (15 min)
-
-*Attempt this section only after your compulsory deployment is working.*
-
-In real teams, pushing an update to `main` automatically updates the live production app (**continuous deployment**).
-1. In Codespaces, open `app.py` and make one small personalization:
-   - Update `st.title("SnapInventory")` or `st.write(...)` to reflect a specific industry domain and your name (for example, `st.title("SnapInventory — SEECS Lab Stock Checker")` and a short caption with your name).
-2. Save (`Ctrl+S`) and verify the change in your Codespaces preview, then re-run `python -m unittest discover -s tests -v` to confirm all 10 tests still pass.
-3. Stage `app.py`, commit with a descriptive message (e.g., `Personalize app title for SEECS lab inventory`), and **Push** to `main`.
-4. Wait ~1 minute and refresh your live `*.streamlit.app` URL to see your update go live automatically.
-
----
-
-## Final Submission Checklist
-
-Verify every item before submitting to your course portal:
-
-- [ ] **GitHub Profile:** Active GitHub account with your real name set on your profile.
-- [ ] **GitHub Repository:** Public fork `https://github.com/<your-username>/SnapInventory` with your completed `detector.py` and `inventory.py` committed and pushed to `main`.
-- [ ] **Automated Tests:** Full suite (`python -m unittest discover -s tests -v`) passes all **10 tests** (`OK`).
-- [ ] **Live Application:** Working `*.streamlit.app` URL tested in an incognito window (or instructor-approved Codespaces fallback).
-- [ ] **Reflection:** 1–2 sentence observation on detector accuracy, confidence thresholds, and human-in-the-loop review.
-- [ ] **Codespace Stopped:** Stopped at [github.com/codespaces](https://github.com/codespaces) after completing the lab.
-
----
-
-## Troubleshooting
-
-- **`ModuleNotFoundError` after Codespace starts:** Run `python -m pip install -r requirements.txt` in the terminal, then restart Streamlit.
-- **Preview tab closed or didn't open:** Open the **Ports** tab next to **Terminal** and click the globe icon for port `8501`.
-- **Streamlit Cloud build fails:** Check **Manage app → Logs** in the bottom-right corner of Streamlit Cloud. Confirm Python `3.12` was selected in **Advanced settings** and that `requirements.txt` was not modified.
-- **Git push asks for credentials or fails:** Make sure you forked the repository under your own username (`<your-username>/SnapInventory`) rather than opening the instructor's repository directly.
+- **Missing package error:** run `python -m pip install -r requirements.txt` in the terminal and restart Streamlit.
+- **Lost the preview tab:** open the **Ports** tab beside **Terminal** and click the globe icon for port `8501`.
+- **Streamlit Cloud build fails:** open **Manage app → Logs** (bottom right) and verify Python `3.12` was chosen in **Advanced settings**.
+- **Push fails:** check that you opened Codespaces from *your* fork (`<your-username>/SnapInventory`), not the class original.
