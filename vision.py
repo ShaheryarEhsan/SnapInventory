@@ -1,4 +1,4 @@
-"""Supplied model adapter: loads the bundled NanoDet ONNX model and converts its raw outputs into labeled bounding boxes."""
+"""Supplied detector code: loads the bundled pretrained NanoDet model and returns labeled bounding boxes."""
 import hashlib
 from pathlib import Path
 from threading import Lock
