@@ -24,7 +24,7 @@ def predictions_for(photo, data):
     key = hashlib.sha256(data).digest()
     previous = st.session_state.get("last_scan")
     if previous is None or previous[0] != key:
-        with st.spinner("Inspecting the photo on CPU…"):
+        with st.spinner("Inspecting the photo…"):
             raw = detector.detect_objects(shared_detector(), photo)
         st.session_state.last_scan = (key, raw)
     return st.session_state.last_scan[1]
@@ -49,7 +49,7 @@ def main():
             data = upload.getvalue() if upload else None
         threshold = st.slider("Minimum confidence", 0.20, 1.00, 0.35, 0.05,
                               help="Keep detections scoring at least this value.")
-        st.caption("Up to 5 MiB and 8 million pixels per photo. Uploads are processed on the server in memory. Choose a non-sensitive image.")
+        st.caption("Up to 5 MB and 8 million pixels per photo. Uploaded photos are not saved on the server. Choose a non-sensitive image.")
     if data is None:
         st.info("Choose a photo in the sidebar to begin.")
         return
@@ -78,7 +78,7 @@ def main():
                 st.dataframe([{"Category": label, "Count": count} for label, count in counts.items()],
                              hide_index=True, width="stretch")
             else:
-                st.info("No objects met this threshold. Lower it or try another photo.")
+                st.info("No objects met this confidence setting. Try lowering the slider or choosing another photo.")
             st.download_button("Download inventory CSV", inventory.inventory_csv(counts),
                                file_name="inventory.csv", mime="text/csv")
         except NotImplementedError as task:
@@ -89,7 +89,7 @@ def main():
         except (cv2.error, OSError):
             st.error("The detector could not read its model. Restore the model folder and restart the app.")
     picture.image(preview, width="stretch")
-    view.caption("Boxes show the category and model confidence for each retained detection.")
+    view.caption("Boxes show the category and confidence score for each detected object.")
     st.divider()
     st.caption("Predictions are estimates across 80 supported categories. Check overlapping objects, small items and missed detections before using the counts.")
 

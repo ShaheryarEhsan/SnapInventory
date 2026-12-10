@@ -18,7 +18,7 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 
 ### Confidence threshold experiment
 
-1. **What changed in the detected boxes and inventory counts when you moved the Minimum confidence slider from `0.20` up to `1.00`?**
+1. **Choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
    *Write your 1–2 line answer here.*
 
 2. **Which function you implemented controls this behaviour, and how does it decide which detections to keep?**
