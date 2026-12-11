@@ -6,7 +6,7 @@
 
 Counting items on a retail shelf, in a storeroom, or in a campus lab by hand is slow and easy to get wrong. Many real-world AI applications combine two parts: a **pretrained model** (an AI model already trained on thousands of photos) that suggests objects with a **confidence score** (a number from 0 to 1 showing how sure it is), and ordinary Python code that filters weak guesses, counts each item category, draws boxes for a person to check, and exports a **CSV** (comma-separated values, a plain-text table format that opens in Excel or Google Sheets).
 
-In this lab you will complete five Python functions in **SnapInventory**, verify them with automated tests, track your progress on GitHub, and deploy the finished web app.
+In this lab you will complete five Python functions in **SnapInventory**, test your code, track your progress on GitHub, and deploy the finished web app.
 
 **Prerequisites:** a web browser, a free GitHub account, and basic Python (variables, lists, dictionaries, loops, and functions). No local installation, webcam, API key, or paid plan is required.
 
@@ -50,7 +50,7 @@ Each Python file begins with a one-line comment explaining what it does. You wil
 | `detector.py` | **You edit this (TODOs 1–2):** loads the detector and runs it on a photo. |
 | `vision.py` | Supplied detector code: loads the bundled pretrained `NanoDet` model and returns labeled boxes. |
 | `inventory.py` | **You edit this (TODOs 3–5):** filters detections, counts categories, and builds the CSV. |
-| `tests/test_lab.py` | Automated tests for all five TODOs using fixed sample data. |
+| `tests/test_lab.py` | Tests you run in the terminal to check each TODO. |
 | `model/` and `samples/` | Bundled pretrained model, 80 object labels, and two sample photos. |
 
 Data flows through the app in five steps:
@@ -66,11 +66,15 @@ Data flows through the app in five steps:
 ## 4. Complete the five TODOs
 
 **Repeat this workflow for every TODO:**
-1. Open the named file, replace `raise NotImplementedError(...)` with your implementation, and press `Ctrl+S` to save.
-2. Run that task's test in your second terminal and check the preview tab (click **Rerun** if asked).
-3. **Commit and push after each TODO:** open **Source Control** (the branching-lines icon in the left sidebar), click **`+`** beside the file you edited, type a short message (for example, `Complete TODO 1`), click **Commit**, then click **Sync Changes** (or **Push**). Each push saves your progress on GitHub.
-
-The automated tests use fixed sample data instead of live model output so they verify your Python logic reliably.
+1. **Edit and save:** Open the file named in the TODO (`detector.py` or `inventory.py`), replace the `raise NotImplementedError(...)` line with your Python code, and press **`Ctrl+S`** (or **File → Save**).
+2. **Run the TODO's test command:** Click inside your **second terminal** (the one not running Streamlit), paste the exact `python -m unittest ...` command shown under that TODO's **Verify** line, and press **Enter**. Make sure both tests report `ok` and the summary ends with `OK`.
+3. **Check the live preview:** Switch to your SnapInventory browser tab (click **Rerun** in the top-right corner if prompted) and confirm the preview matches the **Verify** note.
+4. **Commit and push in Source Control:**
+   - Click the **Source Control** icon in the far-left sidebar (the icon with three connected dots / branching lines; it shows a blue badge with the number of edited files).
+   - Under **Changes**, hover over the file you edited (`detector.py` or `inventory.py`) and click the **`+`** (**Stage Changes**) button beside it so it moves under **Staged Changes**.
+   - Click the **Message** box at the top of the Source Control panel and type a short message (for example, `Complete TODO 1`).
+   - Click the blue **Commit** button.
+   - Click the blue **Sync Changes** (or **Push**) button to upload your commit to GitHub. (If a popup asks to pull and push commits, click **OK**.)
 
 ### TODO 1 · Load the detector (`detector.py`)
 
@@ -160,7 +164,7 @@ Python dictionaries have an `.items()` method that gives each `(key, value)` pai
 Deploying to **Streamlit Community Cloud** is required so anyone can open your finished app.
 
 1. Confirm your fork `<your-username>/SnapInventory` is **Public** and has all five TODOs pushed to `main`.
-2. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with **Continue with GitHub**.
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with **Continue with GitHub**. (If GitHub lists any organizations under *Organization access*, do **not** click Request or Grant—simply click the green **Authorize streamlit** button so only your personal account is connected.)
 3. Click **Create app → Deploy a public app from GitHub**.
 4. Choose your fork, branch **`main`**, and main file **`app.py`**. Open **Advanced settings**, select **Python 3.12**, and click **Deploy**.
 5. Once deployed, open your `*.streamlit.app` link in a **private/incognito** window and verify both sample photos and CSV download.
