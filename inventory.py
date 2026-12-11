@@ -6,13 +6,17 @@ import io
 def filter_predictions(predictions, threshold):
     # TODO 3: Return a new list containing only predictions whose "confidence"
     # is at least threshold, in their original order, without modifying predictions.
-    raise NotImplementedError("TODO 3 · Filter the predictions in inventory.py")
+    return [prediction for prediction in predictions if prediction["confidence"] >= threshold]
 
 
 def count_labels(predictions):
     # TODO 4: Return a dictionary mapping each prediction's "label" to how many
     # times it appears, for example {"cup": 2, "bottle": 1}.
-    raise NotImplementedError("TODO 4 · Count each category in inventory.py")
+    counts = {}
+    for prediction in predictions:
+        label = prediction["label"]
+        counts[label] = counts.get(label, 0) + 1
+    return counts
 
 
 def inventory_csv(counts):
@@ -22,6 +26,7 @@ def inventory_csv(counts):
 
     # TODO 5: Write one [category, count] row for each entry in counts using
     # writer.writerow. Keep the supplied header above and return statement below.
-    raise NotImplementedError("TODO 5 · Export the inventory in inventory.py")
+    for label, count in counts.items():
+        writer.writerow([label, count])
 
     return output.getvalue()
