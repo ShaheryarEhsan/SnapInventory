@@ -6,7 +6,7 @@
 
 Counting items on a retail shelf, in a storeroom, or in a campus lab by hand is slow and easy to get wrong. Many real-world AI applications combine two parts: a **pretrained model** (an AI model already trained on thousands of photos) that suggests objects with a **confidence score** (a number from 0 to 1 showing how sure it is), and ordinary Python code that filters weak guesses, counts each item category, draws boxes for a person to check, and exports a **CSV** (comma-separated values, a plain-text table format that opens in Excel or Google Sheets).
 
-In this lab you will complete five Python functions in **SnapInventory**, verify them with automated tests, track your progress on GitHub, and deploy the finished web app.
+In this lab you will complete five Python functions in **SnapInventory**, test your code, track your progress on GitHub, and deploy the finished web app.
 
 **Prerequisites:** a web browser, a free GitHub account, and basic Python (variables, lists, dictionaries, loops, and functions). No local installation, webcam, API key, or paid plan is required.
 
@@ -50,7 +50,7 @@ Each Python file begins with a one-line comment explaining what it does. You wil
 | `detector.py` | **You edit this (TODOs 1–2):** loads the detector and runs it on a photo. |
 | `vision.py` | Supplied detector code: loads the bundled pretrained `NanoDet` model and returns labeled boxes. |
 | `inventory.py` | **You edit this (TODOs 3–5):** filters detections, counts categories, and builds the CSV. |
-| `tests/test_lab.py` | Automated tests for all five TODOs using fixed sample data. |
+| `tests/test_lab.py` | Tests you run in the terminal to check each TODO. |
 | `model/` and `samples/` | Bundled pretrained model, 80 object labels, and two sample photos. |
 
 Data flows through the app in five steps:
@@ -75,8 +75,6 @@ Data flows through the app in five steps:
    - Click the **Message** box at the top of the Source Control panel and type a short message (for example, `Complete TODO 1`).
    - Click the blue **Commit** button.
    - Click the blue **Sync Changes** (or **Push**) button to upload your commit to GitHub. (If a popup asks to pull and push commits, click **OK**.)
-
-The automated tests use fixed sample data instead of live model output so they verify your Python logic reliably.
 
 ### TODO 1 · Load the detector (`detector.py`)
 

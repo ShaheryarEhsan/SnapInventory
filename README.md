@@ -1,6 +1,6 @@
 # SnapInventory
 
-Turn a photograph into a checked inventory list you can download. In this three-hour introductory lab for BS Artificial Intelligence at SEECS, NUST, you wire a pretrained object detector into a Python web app, verify your code with automated tests, and deploy it online.
+Turn a photograph into a checked inventory list you can download. In this three-hour introductory lab for BS Artificial Intelligence at SEECS, NUST, you wire a pretrained object detector into a Python web app, test your code, and deploy it online.
 
 **[Open the lab handout (`LAB.md`) →](LAB.md)**
 
